@@ -1,0 +1,6 @@
+@model BaithiMVC.Models.ExamResult
+@{
+    ViewData["Title"] = "Xóa kết quả";
+}
+<div class="page-heading"><div><div class="eyebrow">KẾT QUẢ THI</div><h1>Xóa kết quả</h1><p>Thao tác này sẽ xóa bản ghi điểm khỏi hệ thống.</p></div></div>
+<section class="panel form-panel"><div class="delete-warning"><strong>@Model.Student!.StudentCode — @Model.Student.FullName</strong><p>@Model.ExamSession!.Name · Điểm @Model.Score.ToString("0.##")</p><p class="muted">Bạn có chắc chắn muốn xóa kết quả này?</p></div><form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="form-actions"><a asp-action="Index" class="btn btn-light">Hủy</a><button type="submit" class="btn btn-danger">Xóa kết quả</button></form></section>

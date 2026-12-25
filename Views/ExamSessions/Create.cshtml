@@ -1,0 +1,11 @@
+@model BaithiMVC.Models.ExamSession
+@{
+    ViewData["Title"] = "Tạo đợt thi";
+}
+<div class="page-heading"><div><div class="eyebrow">ĐỢT THI</div><h1>Tạo đợt thi</h1><p>Nhập thông tin lịch thi ngoại ngữ.</p></div></div>
+<section class="panel form-panel"><form asp-action="Create" method="post"><div asp-validation-summary="ModelOnly" class="text-danger validation-summary"></div><div class="form-grid">
+<div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Language" class="form-label"></label><input asp-for="Language" class="form-control" placeholder="Ví dụ: Tiếng Anh" /><span asp-validation-for="Language" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="ExamDate" class="form-label"></label><input asp-for="ExamDate" class="form-control" /><span asp-validation-for="ExamDate" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Location" class="form-label"></label><input asp-for="Location" class="form-control" /><span asp-validation-for="Location" class="text-danger"></span></div>
+</div><div class="form-actions"><a asp-action="Index" class="btn btn-light">Hủy</a><button class="btn btn-primary" type="submit">Lưu đợt thi</button></div></form></section>

@@ -1,0 +1,9 @@
+@model IEnumerable<BaithiMVC.Models.ExamResult>
+@{
+    ViewData["Title"] = "Kết quả thi";
+}
+<div class="page-heading"><div><div class="eyebrow">KẾT QUẢ</div><h1>Quản lý kết quả thi</h1><p>Nhập, rà soát và cập nhật điểm thi ngoại ngữ.</p></div><a asp-action="Create" class="btn btn-primary">＋ Nhập kết quả</a></div>
+<section class="panel"><div class="list-toolbar"><div><h2>Bảng kết quả</h2><span class="muted">@Model.Count() kết quả</span></div></div><div class="table-responsive"><table class="table modern-table align-middle"><thead><tr><th>SINH VIÊN</th><th>ĐỢT THI</th><th>NGÔN NGỮ</th><th>ĐIỂM</th><th>TRÌNH ĐỘ</th><th class="text-end">THAO TÁC</th></tr></thead><tbody>
+@foreach(var result in Model){<tr><td><div class="table-person"><span class="student-avatar">@result.Student!.FullName.Substring(0, 1)</span><span><strong>@result.Student.FullName</strong><small>@result.Student.StudentCode</small></span></div></td><td class="cell-strong">@result.ExamSession!.Name<small class="table-sub">@result.ExamSession.ExamDate.ToString("dd/MM/yyyy")</small></td><td><span class="language-chip">@result.ExamSession.Language</span></td><td><span class="score-pill">@result.Score.ToString("0.##")</span></td><td>@(result.Level ?? "—")</td><td class="text-end action-cell"><a asp-action="Edit" asp-route-id="@result.Id">Sửa</a><a class="danger-link" asp-action="Delete" asp-route-id="@result.Id">Xóa</a></td></tr>}
+@if (!Model.Any()){<tr><td colspan="6"><div class="empty-state">Chưa có kết quả thi. <a asp-action="Create">Nhập kết quả đầu tiên</a></div></td></tr>}
+</tbody></table></div></section>

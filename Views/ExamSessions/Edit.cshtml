@@ -1,0 +1,11 @@
+@model BaithiMVC.Models.ExamSession
+@{
+    ViewData["Title"] = "Sửa đợt thi";
+}
+<div class="page-heading"><div><div class="eyebrow">ĐỢT THI / CHỈNH SỬA</div><h1>Cập nhật đợt thi</h1><p>Chỉnh sửa lịch thi và thông tin kỳ thi.</p></div></div>
+<section class="panel form-panel"><form asp-action="Edit" asp-route-id="@Model.Id" method="post"><input type="hidden" asp-for="Id" /><div asp-validation-summary="ModelOnly" class="text-danger validation-summary"></div><div class="form-grid">
+<div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Language" class="form-label"></label><input asp-for="Language" class="form-control" /><span asp-validation-for="Language" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="ExamDate" class="form-label"></label><input asp-for="ExamDate" class="form-control" /><span asp-validation-for="ExamDate" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Location" class="form-label"></label><input asp-for="Location" class="form-control" /><span asp-validation-for="Location" class="text-danger"></span></div>
+</div><div class="form-actions"><a asp-action="Index" class="btn btn-light">Hủy</a><button class="btn btn-primary" type="submit">Lưu thay đổi</button></div></form></section>

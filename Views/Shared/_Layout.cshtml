@@ -1,0 +1,58 @@
+@{
+    var activeController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var title = ViewData["Title"]?.ToString() ?? "Tổng quan";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@title | HUMG Ngoại ngữ</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark">H</span>
+                <span><strong>HUMG</strong><small>QUẢN LÝ NGOẠI NGỮ</small></span>
+            </a>
+            <div class="nav-caption">KHÔNG GIAN LÀM VIỆC</div>
+            <nav class="side-nav">
+                <a class="side-link @(activeController == "Home" ? "active" : "")" asp-controller="Home" asp-action="Index"><span class="nav-icon">▦</span>Tổng quan</a>
+                <a class="side-link @(activeController == "Students" ? "active" : "")" asp-controller="Students" asp-action="Index"><span class="nav-icon">♙</span>Sinh viên</a>
+                <a class="side-link @(activeController == "ExamSessions" ? "active" : "")" asp-controller="ExamSessions" asp-action="Index"><span class="nav-icon">▣</span>Đợt thi</a>
+                <a class="side-link @(activeController == "ExamResults" ? "active" : "")" asp-controller="ExamResults" asp-action="Index"><span class="nav-icon">✓</span>Kết quả thi</a>
+                <a class="side-link @(activeController == "Requirements" ? "active" : "")" asp-controller="Requirements" asp-action="Index"><span class="nav-icon">◎</span>Chuẩn đầu ra</a>
+            </nav>
+            <div class="sidebar-note">
+                <span class="note-icon">i</span>
+                <div><strong>Thông tin chuẩn đầu ra</strong><p>Mức yêu cầu do đơn vị quản trị cấu hình theo văn bản được phê duyệt.</p></div>
+            </div>
+            <div class="sidebar-bottom"><span class="status-dot"></span> Hệ thống quản lý đào tạo</div>
+        </aside>
+        <main class="main-area">
+            <header class="topbar">
+                <div class="mobile-brand"><span class="brand-mark">H</span><strong>HUMG</strong></div>
+                <div class="breadcrumb-line">HUMG <span>/</span> <strong>@title</strong></div>
+                <div class="topbar-right"><span class="topbar-date">@DateTime.Today.ToString("dd/MM/yyyy")</span><span class="avatar">QT</span><span class="user-label">Quản trị hệ thống</span></div>
+            </header>
+            <section class="page-content">
+                @if (TempData["Success"] is string success)
+                {
+                    <div class="alert alert-success alert-dismissible fade show toast-alert" role="alert">@success<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button></div>
+                }
+                @if (TempData["Error"] is string error)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show toast-alert" role="alert">@error<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button></div>
+                }
+                @RenderBody()
+                <footer class="page-footer">Hệ thống theo dõi kết quả thi ngoại ngữ <span>•</span> HUMG</footer>
+            </section>
+        </main>
+    </div>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

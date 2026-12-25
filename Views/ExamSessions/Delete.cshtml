@@ -1,0 +1,6 @@
+@model BaithiMVC.Models.ExamSession
+@{
+    ViewData["Title"] = "Xóa đợt thi";
+}
+<div class="page-heading"><div><div class="eyebrow">ĐỢT THI</div><h1>Xóa đợt thi</h1><p>Xác nhận xóa kỳ thi đã chọn.</p></div></div>
+<section class="panel form-panel"><div class="delete-warning"><strong>@Model.Name</strong><p>@Model.Language · @Model.ExamDate.ToString("dd/MM/yyyy")</p><p class="muted">Đợt thi có kết quả sẽ không thể xóa.</p></div><form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="form-actions"><a asp-action="Index" class="btn btn-light">Hủy</a><button type="submit" class="btn btn-danger">Xóa đợt thi</button></form></section>

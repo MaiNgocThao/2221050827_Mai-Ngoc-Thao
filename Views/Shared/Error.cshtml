@@ -1,0 +1,12 @@
+@model BaithiMVC.Models.ErrorViewModel
+@{
+    ViewData["Title"] = "Đã xảy ra lỗi";
+}
+<div class="page-heading"><div><div class="eyebrow">HỆ THỐNG</div><h1>Không thể xử lý yêu cầu</h1><p>Đã xảy ra lỗi ngoài dự kiến. Vui lòng thử lại sau.</p></div></div>
+<section class="panel form-panel">
+    @if (Model.ShowRequestId)
+    {
+        <p class="muted mb-0">Mã yêu cầu hỗ trợ: <code>@Model.RequestId</code></p>
+    }
+    <div class="form-actions"><a asp-controller="Home" asp-action="Index" class="btn btn-primary">Về trang tổng quan</a></div>
+</section>

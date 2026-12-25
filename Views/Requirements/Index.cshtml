@@ -1,0 +1,11 @@
+@model BaithiMVC.Models.OutputRequirement
+@{
+    ViewData["Title"] = "Chuẩn đầu ra";
+}
+<div class="page-heading"><div><div class="eyebrow">CẤU HÌNH HỆ THỐNG</div><h1>Chuẩn đầu ra ngoại ngữ</h1><p>Thiết lập mức yêu cầu có căn cứ; hệ thống không tự áp dụng một chuẩn mặc định.</p></div></div>
+<div class="notice-banner"><span>ⓘ</span><div><strong>Ngưỡng đang dùng: @(Model.MinimumScore.HasValue ? $"{Model.MinimumScore:0.##}/100" : "Chưa cấu hình")</strong><p>@(Model.MinimumScore.HasValue ? "Trạng thái đạt được tính từ điểm thi gần nhất của mỗi sinh viên." : "Khi chưa có ngưỡng, trạng thái của sinh viên hiển thị “Chờ xác minh”.")</p></div></div>
+<section class="panel form-panel"><h2>Cấu hình mức yêu cầu</h2><p class="muted mb-4">Nhập điểm tối thiểu theo thang 100 và ghi rõ văn bản/căn cứ. Để trống ngưỡng nếu chưa có quy định được phê duyệt.</p>
+<form asp-action="Index" method="post"><input type="hidden" asp-for="Id" /><div asp-validation-summary="ModelOnly" class="text-danger validation-summary"></div>
+<div class="mb-3 requirement-field"><label asp-for="MinimumScore" class="form-label"></label><div class="input-group"><input asp-for="MinimumScore" class="form-control" min="0" max="100" step="0.01" placeholder="Để trống nếu chưa xác định" /><span class="input-group-text">/ 100</span></div><span asp-validation-for="MinimumScore" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Basis" class="form-label"></label><textarea asp-for="Basis" class="form-control" rows="4" placeholder="Số/ký hiệu văn bản, ngày ban hành hoặc ghi chú nguồn xác nhận"></textarea><span asp-validation-for="Basis" class="text-danger"></span></div>
+<div class="muted small mb-4">Cập nhật lần cuối: @Model.UpdatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</div><div class="form-actions"><button type="submit" class="btn btn-primary">Lưu cấu hình</button></div></form></section>

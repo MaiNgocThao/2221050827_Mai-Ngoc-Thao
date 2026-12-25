@@ -1,0 +1,9 @@
+@model IEnumerable<BaithiMVC.Models.ExamSession>
+@{
+    ViewData["Title"] = "Đợt thi";
+}
+<div class="page-heading"><div><div class="eyebrow">TỔ CHỨC THI</div><h1>Quản lý đợt thi</h1><p>Tạo và cập nhật các kỳ thi ngoại ngữ.</p></div><a asp-action="Create" class="btn btn-primary">＋ Tạo đợt thi</a></div>
+<section class="panel"><div class="list-toolbar"><div><h2>Danh sách đợt thi</h2><span class="muted">@Model.Count() kỳ thi</span></div></div><div class="table-responsive"><table class="table modern-table align-middle"><thead><tr><th>TÊN ĐỢT THI</th><th>NGÔN NGỮ</th><th>NGÀY THI</th><th>ĐỊA ĐIỂM</th><th class="text-end">THAO TÁC</th></tr></thead><tbody>
+@foreach(var exam in Model){<tr><td class="cell-strong">@exam.Name</td><td><span class="language-chip">@exam.Language</span></td><td>@exam.ExamDate.ToString("dd/MM/yyyy")</td><td>@(exam.Location ?? "—")</td><td class="text-end action-cell"><a asp-action="Edit" asp-route-id="@exam.Id">Sửa</a><a class="danger-link" asp-action="Delete" asp-route-id="@exam.Id">Xóa</a></td></tr>}
+@if (!Model.Any()){<tr><td colspan="5"><div class="empty-state">Chưa có đợt thi nào. <a asp-action="Create">Tạo đợt thi đầu tiên</a></div></td></tr>}
+</tbody></table></div></section>

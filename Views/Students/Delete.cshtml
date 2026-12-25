@@ -1,0 +1,6 @@
+@model BaithiMVC.Models.Student
+@{
+    ViewData["Title"] = "Xóa sinh viên";
+}
+<div class="page-heading"><div><div class="eyebrow">SINH VIÊN</div><h1>Xóa hồ sơ</h1><p>Xác nhận trước khi xóa dữ liệu sinh viên.</p></div></div>
+<section class="panel form-panel"><div class="delete-warning"><strong>Bạn có chắc chắn muốn xóa sinh viên này?</strong><p>@Model.StudentCode — @Model.FullName</p><p class="muted">Sinh viên đã có kết quả thi sẽ không thể xóa.</p></div><form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="form-actions"><a asp-action="Index" class="btn btn-light">Hủy</a><button type="submit" class="btn btn-danger">Xóa sinh viên</button></form></section>

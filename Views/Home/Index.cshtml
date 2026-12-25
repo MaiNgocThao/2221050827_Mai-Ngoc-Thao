@@ -1,0 +1,50 @@
+@model BaithiMVC.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Tổng quan";
+}
+<div class="page-heading">
+    <div><div class="eyebrow">DASHBOARD</div><h1>Xin chào, Quản trị viên <span class="wave">✦</span></h1><p>Theo dõi tình hình thi ngoại ngữ và chuẩn đầu ra sinh viên.</p></div>
+    <a class="btn btn-primary" asp-controller="ExamResults" asp-action="Create">＋ Nhập kết quả</a>
+</div>
+@if (!Model.MinimumScore.HasValue)
+{
+    <div class="notice-banner"><span>ⓘ</span><div><strong>Chưa cấu hình mức chuẩn đầu ra</strong><p>Trạng thái đạt/chưa đạt sẽ được xác định sau khi bạn nhập mức yêu cầu và căn cứ áp dụng.</p></div><a asp-controller="Requirements" asp-action="Index">Thiết lập ngay <span>→</span></a></div>
+}
+<div class="stats-grid">
+    <div class="stat-card"><div class="stat-top"><span class="stat-label">TỔNG SINH VIÊN</span><span class="stat-icon blue">♙</span></div><div class="stat-number">@Model.StudentCount.ToString("N0")</div><div class="stat-foot">Sinh viên trong hệ thống</div></div>
+    <div class="stat-card"><div class="stat-top"><span class="stat-label">ĐỢT THI</span><span class="stat-icon purple">▣</span></div><div class="stat-number">@Model.ExamSessionCount.ToString("N0")</div><div class="stat-foot">Các kỳ thi đã ghi nhận</div></div>
+    <div class="stat-card"><div class="stat-top"><span class="stat-label">KẾT QUẢ ĐÃ NHẬP</span><span class="stat-icon cyan">✓</span></div><div class="stat-number">@Model.ResultCount.ToString("N0")</div><div class="stat-foot">Lượt thi có điểm</div></div>
+    <div class="stat-card"><div class="stat-top"><span class="stat-label">ĐẠT CHUẨN ĐẦU RA</span><span class="stat-icon green">◎</span></div><div class="stat-number">@((Model.MinimumScore.HasValue ? Model.PassedCount.ToString("N0") : "—"))</div><div class="stat-foot">@(Model.MinimumScore.HasValue ? $"Theo mức {Model.MinimumScore:0.##}/100 đã cấu hình" : "Chờ cấu hình mức yêu cầu")</div></div>
+</div>
+<div class="dashboard-grid">
+    <section class="panel">
+        <div class="panel-heading"><div><h2>Đợt thi gần đây</h2><p>Các kỳ thi ngoại ngữ mới nhất</p></div><a class="text-link" asp-controller="ExamSessions" asp-action="Index">Tất cả đợt thi →</a></div>
+        @if (Model.RecentExams.Count == 0)
+        {
+            <div class="empty-state">Chưa có đợt thi. <a asp-controller="ExamSessions" asp-action="Create">Tạo đợt thi đầu tiên</a></div>
+        }
+        else
+        {
+            <div class="table-responsive"><table class="table modern-table"><thead><tr><th>ĐỢT THI</th><th>NGÔN NGỮ</th><th>NGÀY THI</th><th>KẾT QUẢ</th></tr></thead><tbody>
+            @foreach (var exam in Model.RecentExams)
+            {
+                <tr><td class="cell-strong">@exam.Name</td><td><span class="language-chip">@exam.Language</span></td><td>@exam.Date.ToString("dd/MM/yyyy")</td><td>@exam.Results</td></tr>
+            }
+            </tbody></table></div>
+        }
+    </section>
+    <section class="panel">
+        <div class="panel-heading"><div><h2>Kết quả mới nhập</h2><p>Điểm các sinh viên gần nhất</p></div><a class="text-link" asp-controller="ExamResults" asp-action="Index">Xem tất cả →</a></div>
+        @if (Model.RecentResults.Count == 0)
+        {
+            <div class="empty-state">Chưa có kết quả thi được ghi nhận.</div>
+        }
+        else
+        {
+            @foreach (var result in Model.RecentResults)
+            {
+                <div class="result-row"><div class="student-avatar">@result.StudentName.Substring(0, 1)</div><div class="result-person"><strong>@result.StudentName</strong><small>@result.StudentCode · @result.ExamName</small></div><span class="score-pill">@result.Score.ToString("0.##")</span></div>
+            }
+        }
+    </section>
+</div>
